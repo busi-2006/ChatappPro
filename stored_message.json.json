@@ -1,0 +1,38 @@
+
+[
+  {
+    "messageID": "0838884567",
+    "recipient": "+27834557896",
+    "message": "Did you get the cake?",
+    "hash": "08:1:DIDCAKE",
+    "flag": "Sent"
+  },
+  {
+    "messageID": "2140653676",
+    "recipient": "+27834484567",
+    "message": "Where are you? You are late! I have asked you to be on time.",
+    "hash": "21:2:WHEREON",
+    "flag": "Stored"
+  },
+  {
+    "messageID": "3345123456",
+    "recipient": "+27834484567",
+    "message": "Yohoooo, I am at your gate.",
+    "hash": "33:3:YOHOOOOGATE",
+    "flag": "Disregard"
+  },
+  {
+    "messageID": "0838884567",
+    "recipient": "+27838884567",
+    "message": "It is dinner time !",
+    "hash": "08:4:IT!",
+    "flag": "Sent"
+  },
+  {
+    "messageID": "5564123456",
+    "recipient": "+27838884567",
+    "message": "Ok, I am leaving without you.",
+    "hash": "55:5:OKYOU.",
+    "flag": "Stored"
+  }
+]

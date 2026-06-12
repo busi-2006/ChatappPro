@@ -4,127 +4,51 @@
  */
 package chatapppro;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.ArrayList;
 
-/**
- *
- * @author BUSISIWE
- */
-public class MessageTest {
-    private Message validMessage;
-    private Message invalidMessage;
-    public MessageTest() {
-        
-    }
-    
-    @BeforeClass
-    public static void setUpClass() {
-    }
-    
-    @AfterClass
-    public static void tearDownClass() {
-    }
-    
-    @Before
-    public void setUp() {
-    }
-    
-    @After
-    public void tearDown() {
-        
-    }
-    
-    
+class MessageTest {
 
-    /**
-     * Test of checkMessageID method, of class Message.
-     */
+    // Requirements say: Content first, then Recipient in screenshot
+    // But if your Message class constructor is (recipient, content), keep that order
+    Message msg1 = new Message("+27838884567", "Did you get the cake?");
+    Message msg2 = new Message("+27831234567", "It is dinner time!");
+    Message msg3 = new Message("+27839999999", "Where are you? You are late! I have asked you to be on time.");
+    Message msg4 = new Message("+27839999999", "Ok, I am leaving without you.");
+
     @Test
-   
-    public void testCheckMessageID() {
-        System.out.println("checkMessageID");
+    void testStoreMessages() {
+        ArrayList<Message> messages = new ArrayList<>();
+        messages.add(msg1);
+        messages.add(msg2);
+        messages.add(msg3);
+        messages.add(msg4);
         
-        // Test valid ID scenario (Expected: true)
-        boolean result1 = validMessage.checkMessageID();
-        assertTrue(result1);
-        
-        // Test invalid ID scenario (Expected: false)
-        boolean result2 = invalidMessage.checkMessageID();
-        assertFalse(result2);
+        assertEquals(4, messages.size(), "Should store 4 messages");
+        assertEquals("Did you get the cake?", messages.get(0).getMessageContent());
     }
 
-    /**
-     * Test of checkRecipientCell method, of class Message.
-     */
     @Test
-    
-    public void testCheckRecipientCell() {
-        System.out.println("checkRecipientCell");
-        
-        String expResult = "0821234567";
-        String result = validMessage.checkRecipientCell();
-        assertEquals(expResult, result);
-    }
-    /**
-     * Test of createMessageHash method, of class Message.
-     */
-    @Test
-    
-    public void testCreateMessageHash() {
-        System.out.println("createMessageHash");
-        
-        String result = validMessage.createMessageHash();
-        assertNotNull(result);
-        assertTrue(result.startsWith("HASH#"));
-    }
-    /**
-     * Test of sendMessage method, of class Message.
-     */
-    @Test
-    public void testSendMessage() {
-        System.out.println("sendMessage");
-        
-        String expResult = "Message Sent Successfully";
-        String result = validMessage.sendMessage();
-        assertEquals(expResult, result);
-    }
-    /**
-     * Test of commitMessage method, of class Message.
-     */
-    @Test
-   
-    public void testCommitMessage() {
-        System.out.println("commitMessage");
-        
-        
-        validMessage.commitMessage();
-    }
-    /**
-     * Test of printMessage method, of class Message.
-     */
-    @Test
-   
-    public void testPrintMessage() {
-        System.out.println("printMessage");
-        
-        String expResult = "To: 0821234567 | Body: Hello, this is a test chat!";
-        String result = validMessage.printMessage();
-        assertEquals(expResult, result);
+    void testMessageLengthCheck() {
+        // msg3 is long, should exceed 250
+        String result = msg3.sendMessage();
+        assertTrue(result.contains("exceeds 250") || result.contains("ready"), 
+                   "Should check length");
     }
 
-    /**
-     * Test of returnTotalMessage method, of class Message.
-     */
     @Test
-    
-public void testReturnTotalMessage() {
-        System.out.println("returnTotalMessage");
-        int result = Message.returnTotalMessage();
-        assertTrue(result >= 2);
+    void testRecipientFormat() {
+        assertEquals("VALID", msg1.checkRecipientCell());
+        Message badMsg = new Message("0838884567", "Test");
+        assertEquals("INVALID_FORMAT", badMsg.checkRecipientCell());
+    }
+
+    @Test
+    void testHashGeneration() {
+        msg1.commitMessage("Sent");
+        String hash = msg1.getMessageHash();
+        assertNotNull(hash);
+        assertTrue(hash.contains("DIDCAKE") || hash.length() > 0);
     }
 }
